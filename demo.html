@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo Fitur - StudySync</title>
+    <meta name="description" content="Coba langsung fitur-fitur StudySync yang sudah berfungsi.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Demo Page Specific Styles */
+        .demo-section {
+            padding: 4rem 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .demo-card {
+            background: var(--color-card);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--color-border);
+        }
+
+        .demo-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .demo-description {
+            color: var(--color-text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Matching Demo */
+        .profile-form {
+            display: grid;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .match-results {
+            display: none;
+            margin-top: 1.5rem;
+        }
+
+        .match-results.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .match-card {
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 0.75rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .match-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.25rem;
+        }
+
+        .match-info {
+            flex: 1;
+        }
+
+        .match-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .match-subjects {
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+        }
+
+        .match-score {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .match-tags {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .match-tag {
+            background: rgba(99, 102, 241, 0.2);
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+        }
+
+        /* Notes Demo */
+        .notes-editor {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 0.75rem;
+            overflow: hidden;
+        }
+
+        .notes-toolbar {
+            display: flex;
+            gap: 0.5rem;
+            padding: 0.75rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid var(--color-border);
+            flex-wrap: wrap;
+        }
+
+        .toolbar-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.25rem;
+            cursor: pointer;
+            color: var(--color-text);
+            transition: all 0.2s;
+        }
+
+        .toolbar-btn:hover {
+            background: rgba(99, 102, 241, 0.3);
+        }
+
+        .notes-content {
+            min-height: 200px;
+            padding: 1rem;
+            outline: none;
+            line-height: 1.6;
+        }
+
+        .notes-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-top: 1px solid var(--color-border);
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+        }
+
+        .collaborators {
+            display: flex;
+            gap: -0.5rem;
+        }
+
+        .collaborator {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border: 2px solid var(--color-background);
+            margin-left: -8px;
+        }
+
+        .collaborator:first-child {
+            margin-left: 0;
+        }
+
+        /* Calendar Demo */
+        .calendar-container {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .calendar-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .calendar-grid {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 0.75rem;
+            overflow: hidden;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .calendar-nav {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .calendar-nav button {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 0.25rem;
+            cursor: pointer;
+            color: var(--color-text);
+        }
+
+        .calendar-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
+            padding: 0.5rem;
+            background: rgba(0, 0, 0, 0.2);
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .calendar-dates {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 2px;
+            padding: 0.5rem;
+        }
+
+        .calendar-date {
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.875rem;
+            position: relative;
+        }
+
+        .calendar-date:hover {
+            background: rgba(99, 102, 241, 0.2);
+        }
+
+        .calendar-date.today {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+        }
+
+        .calendar-date.has-event::after {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--color-accent);
+            position: absolute;
+            bottom: 4px;
+        }
+
+        .calendar-date.other-month {
+            color: var(--color-text-muted);
+        }
+
+        .session-list {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 0.75rem;
+            padding: 1rem;
+        }
+
+        .session-item {
+            background: rgba(99, 102, 241, 0.1);
+            border-left: 3px solid var(--color-primary);
+            padding: 0.75rem 1rem;
+            border-radius: 0 0.5rem 0.5rem 0;
+            margin-bottom: 0.75rem;
+        }
+
+        .session-time {
+            font-size: 0.75rem;
+            color: var(--color-primary);
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .session-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .session-members {
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+        }
+
+        .add-session-btn {
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        /* Progress Demo */
+        .progress-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-card {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            text-align: center;
+        }
+
+        .progress-value {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .progress-label {
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        .progress-bar-container {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .progress-bar-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+            border-radius: 4px;
+            transition: width 1s ease;
+        }
+
+        .goals-list {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+        }
+
+        .goal-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .goal-item:last-child {
+            border-bottom: none;
+        }
+
+        .goal-checkbox {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid var(--color-primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .goal-checkbox.checked {
+            background: var(--color-primary);
+        }
+
+        .goal-checkbox.checked::after {
+            content: '✓';
+            color: white;
+            font-size: 0.875rem;
+        }
+
+        .goal-text {
+            flex: 1;
+        }
+
+        .goal-text.completed {
+            text-decoration: line-through;
+            color: var(--color-text-secondary);
+        }
+
+        /* Chat Demo */
+        .chat-container {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 0.75rem;
+            overflow: hidden;
+            max-height: 400px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .chat-group-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-height: 250px;
+        }
+
+        .chat-message {
+            max-width: 80%;
+            padding: 0.75rem 1rem;
+            border-radius: 1rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .chat-message.received {
+            background: rgba(255, 255, 255, 0.1);
+            align-self: flex-start;
+            border-bottom-left-radius: 0.25rem;
+        }
+
+        .chat-message.sent {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            align-self: flex-end;
+            border-bottom-right-radius: 0.25rem;
+        }
+
+        .message-sender {
+            font-size: 0.75rem;
+            color: var(--color-primary);
+            margin-bottom: 0.25rem;
+            font-weight: 600;
+        }
+
+        .chat-input-container {
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-top: 1px solid var(--color-border);
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .chat-input {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            padding: 0.75rem 1rem;
+            border-radius: 2rem;
+            color: var(--color-text);
+            outline: none;
+        }
+
+        .chat-send {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* New Session Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--color-card);
+            border-radius: 1rem;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--color-text-secondary);
+        }
+
+        .success-message {
+            display: none;
+            background: rgba(34, 197, 94, 0.2);
+            border: 1px solid rgba(34, 197, 94, 0.5);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+            text-align: center;
+            color: #22c55e;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigasi -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">📚</span>
+                    <span class="logo-text">StudySync</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="features.html">Fitur</a></li>
+                    <li><a href="demo.html" class="active">Demo</a></li>
+                    <li><a href="support.html">Bantuan</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="btn btn-secondary">Masuk</button>
+                    <button class="btn btn-primary">Mulai Gratis</button>
+                </div>
+                <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Coba Fitur<br><span class="gradient-text">Langsung!</span></h1>
+            <p class="page-description">Semua fitur utama StudySync sudah berfungsi dan bisa dicoba di sini</p>
+        </div>
+    </section>
+
+    <!-- Demo: Pencocokan Cerdas -->
+    <section class="demo-section" id="matching">
+        <div class="container">
+            <div class="demo-card">
+                <h2 class="demo-title">🤝 Pencocokan Cerdas</h2>
+                <p class="demo-description">Isi profil belajarmu dan dapatkan rekomendasi teman belajar yang kompatibel!
+                </p>
+
+                <form class="profile-form" id="matchingForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="userName" class="form-label">Nama Kamu</label>
+                            <input type="text" id="userName" class="form-input" placeholder="Masukkan nama" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="userSubject" class="form-label">Mata Kuliah Utama</label>
+                            <select id="userSubject" class="form-input" required>
+                                <option value="">Pilih mata kuliah</option>
+                                <option value="kalkulus">Kalkulus</option>
+                                <option value="fisika">Fisika</option>
+                                <option value="pemrograman">Pemrograman</option>
+                                <option value="statistika">Statistika</option>
+                                <option value="kimia">Kimia</option>
+                                <option value="biologi">Biologi</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="studyStyle" class="form-label">Gaya Belajar</label>
+                            <select id="studyStyle" class="form-input" required>
+                                <option value="">Pilih gaya belajar</option>
+                                <option value="visual">Visual (gambar/video)</option>
+                                <option value="auditory">Auditori (diskusi/penjelasan)</option>
+                                <option value="kinesthetic">Kinestetik (praktik langsung)</option>
+                                <option value="reading">Baca Tulis</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="studyTime" class="form-label">Waktu Belajar Favorit</label>
+                            <select id="studyTime" class="form-input" required>
+                                <option value="">Pilih waktu</option>
+                                <option value="pagi">Pagi (06:00 - 11:00)</option>
+                                <option value="siang">Siang (11:00 - 15:00)</option>
+                                <option value="sore">Sore (15:00 - 18:00)</option>
+                                <option value="malam">Malam (18:00 - 22:00)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">🔍 Cari Teman Belajar</button>
+                </form>
+
+                <div class="match-results" id="matchResults">
+                    <h3 style="margin-bottom: 1rem;">✨ Rekomendasi Untukmu:</h3>
+                    <div id="matchList"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo: Catatan Kolaboratif -->
+    <section class="demo-section" id="notes">
+        <div class="container">
+            <div class="demo-card">
+                <h2 class="demo-title">📝 Catatan Kolaboratif</h2>
+                <p class="demo-description">Editor catatan real-time yang bisa diedit bersama teman belajar!</p>
+
+                <div class="notes-editor">
+                    <div class="notes-toolbar">
+                        <button class="toolbar-btn" onclick="formatText('bold')"><b>B</b></button>
+                        <button class="toolbar-btn" onclick="formatText('italic')"><i>I</i></button>
+                        <button class="toolbar-btn" onclick="formatText('underline')"><u>U</u></button>
+                        <button class="toolbar-btn" onclick="formatText('insertUnorderedList')">• List</button>
+                        <button class="toolbar-btn" onclick="formatText('insertOrderedList')">1. List</button>
+                        <button class="toolbar-btn" onclick="insertHighlight()">💡 Highlight</button>
+                    </div>
+                    <div class="notes-content" id="notesEditor" contenteditable="true">
+                        <h3>Kalkulus II - Bab 5: Teknik Integral</h3>
+                        <p><br></p>
+                        <p><b>Metode Substitusi</b></p>
+                        <p>Jika u = g(x), maka du = g'(x)dx</p>
+                        <p><br></p>
+                        <p><b>Integral Parsial</b></p>
+                        <p>∫u dv = uv - ∫v du</p>
+                        <p><br></p>
+                        <p style="background: rgba(236, 72, 153, 0.2); padding: 0.5rem; border-radius: 0.25rem;">💡
+                            Tips: Gunakan LIATE untuk memilih u (Logaritma, Invers trig, Aljabar, Trigonometri,
+                            Eksponensial)</p>
+                    </div>
+                    <div class="notes-footer">
+                        <div class="collaborators">
+                            <div class="collaborator" style="background: #6366f1;">KM</div>
+                            <div class="collaborator" style="background: #8b5cf6;">SP</div>
+                            <div class="collaborator" style="background: #ec4899;">JD</div>
+                        </div>
+                        <span id="saveStatus">Tersimpan otomatis</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo: Penjadwalan Sesi -->
+    <section class="demo-section" id="calendar">
+        <div class="container">
+            <div class="demo-card">
+                <h2 class="demo-title">📅 Penjadwalan Sesi</h2>
+                <p class="demo-description">Kalender interaktif untuk mengatur jadwal belajar kelompok!</p>
+
+                <div class="calendar-container">
+                    <div class="calendar-grid">
+                        <div class="calendar-header">
+                            <button class="calendar-nav" onclick="changeMonth(-1)">←</button>
+                            <h3 id="currentMonth">Januari 2026</h3>
+                            <button class="calendar-nav" onclick="changeMonth(1)">→</button>
+                        </div>
+                        <div class="calendar-days">
+                            <span>Min</span>
+                            <span>Sen</span>
+                            <span>Sel</span>
+                            <span>Rab</span>
+                            <span>Kam</span>
+                            <span>Jum</span>
+                            <span>Sab</span>
+                        </div>
+                        <div class="calendar-dates" id="calendarDates"></div>
+                    </div>
+                    <div class="session-list">
+                        <h3 style="margin-bottom: 1rem;">📋 Sesi Mendatang</h3>
+                        <div id="upcomingSessions">
+                            <div class="session-item">
+                                <div class="session-time">Senin, 13 Jan • 14:00</div>
+                                <div class="session-title">Belajar Kalkulus</div>
+                                <div class="session-members">👥 4 anggota</div>
+                            </div>
+                            <div class="session-item">
+                                <div class="session-time">Rabu, 15 Jan • 16:00</div>
+                                <div class="session-title">Review Fisika</div>
+                                <div class="session-members">👥 3 anggota</div>
+                            </div>
+                            <div class="session-item">
+                                <div class="session-time">Jumat, 17 Jan • 10:00</div>
+                                <div class="session-title">Persiapan Ujian</div>
+                                <div class="session-members">👥 5 anggota</div>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary add-session-btn" onclick="openSessionModal()">+ Tambah Sesi
+                            Baru</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo: Pelacakan Progres -->
+    <section class="demo-section" id="progress">
+        <div class="container">
+            <div class="demo-card">
+                <h2 class="demo-title">📊 Pelacakan Progres</h2>
+                <p class="demo-description">Dashboard untuk memonitor progres belajar dan pencapaian target!</p>
+
+                <div class="progress-grid">
+                    <div class="progress-card">
+                        <div class="progress-value" id="studyHours">42.5</div>
+                        <div class="progress-label">Jam Belajar Bulan Ini</div>
+                    </div>
+                    <div class="progress-card">
+                        <div class="progress-value" id="sessionsCount">18</div>
+                        <div class="progress-label">Sesi Selesai</div>
+                    </div>
+                    <div class="progress-card">
+                        <div class="progress-value" id="goalsCompleted">7/10</div>
+                        <div class="progress-label">Target Tercapai</div>
+                    </div>
+                    <div class="progress-card">
+                        <div class="progress-value" id="streak">12</div>
+                        <div class="progress-label">Hari Berturut-turut</div>
+                    </div>
+                </div>
+
+                <div class="progress-bar-container">
+                    <div class="progress-bar-header">
+                        <span>Target Mingguan: 15 Jam Belajar</span>
+                        <span id="weeklyProgress">10.5 / 15 jam (70%)</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill" style="width: 70%"></div>
+                    </div>
+                </div>
+
+                <div class="goals-list">
+                    <h3 style="margin-bottom: 1rem;">🎯 Target Belajar</h3>
+                    <div class="goal-item">
+                        <div class="goal-checkbox checked" onclick="toggleGoal(this)"></div>
+                        <span class="goal-text completed">Selesaikan latihan Bab 5 Kalkulus</span>
+                    </div>
+                    <div class="goal-item">
+                        <div class="goal-checkbox checked" onclick="toggleGoal(this)"></div>
+                        <span class="goal-text completed">Baca materi Fisika minggu ini</span>
+                    </div>
+                    <div class="goal-item">
+                        <div class="goal-checkbox" onclick="toggleGoal(this)"></div>
+                        <span class="goal-text">Kerjakan tugas pemrograman</span>
+                    </div>
+                    <div class="goal-item">
+                        <div class="goal-checkbox" onclick="toggleGoal(this)"></div>
+                        <span class="goal-text">Review catatan sebelum ujian</span>
+                    </div>
+                    <div class="goal-item">
+                        <div class="goal-checkbox" onclick="toggleGoal(this)"></div>
+                        <span class="goal-text">Hadiri sesi belajar kelompok Jumat</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo: Chat Grup -->
+    <section class="demo-section" id="chat">
+        <div class="container">
+            <div class="demo-card">
+                <h2 class="demo-title">💬 Chat Grup</h2>
+                <p class="demo-description">Komunikasi real-time dengan anggota kelompok belajar!</p>
+
+                <div class="chat-container">
+                    <div class="chat-header">
+                        <div class="chat-group-avatar">📚</div>
+                        <div>
+                            <div style="font-weight: 600;">Kelompok Kalkulus</div>
+                            <div style="font-size: 0.875rem; color: var(--color-text-secondary);">5 anggota • 3 online
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="chat-message received">
+                            <div class="message-sender">Sarah Permata</div>
+                            Halo semua! Ada yang mau bahas soal integral parsial?
+                        </div>
+                        <div class="chat-message received">
+                            <div class="message-sender">Joko Dwi</div>
+                            Aku juga lagi stuck di soal nomor 5 nih 😅
+                        </div>
+                        <div class="chat-message sent">
+                            Oke, nanti sore kita bahas bareng ya! Aku coba kerjain dulu
+                        </div>
+                        <div class="chat-message received">
+                            <div class="message-sender">Maya Kartika</div>
+                            Siap! Jam berapa?
+                        </div>
+                    </div>
+                    <div class="chat-input-container">
+                        <input type="text" class="chat-input" id="chatInput" placeholder="Ketik pesan..."
+                            onkeypress="handleChatKeyPress(event)">
+                        <button class="chat-send" onclick="sendChatMessage()">→</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Session Modal -->
+    <div class="modal-overlay" id="sessionModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Tambah Sesi Belajar Baru</h3>
+                <button class="modal-close" onclick="closeSessionModal()">×</button>
+            </div>
+            <form id="sessionForm" onsubmit="addSession(event)">
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label for="sessionTitle" class="form-label">Judul Sesi</label>
+                    <input type="text" id="sessionTitle" class="form-input" placeholder="Contoh: Belajar Kalkulus"
+                        required>
+                </div>
+                <div class="form-row" style="margin-bottom: 1rem;">
+                    <div class="form-group">
+                        <label for="sessionDate" class="form-label">Tanggal</label>
+                        <input type="date" id="sessionDate" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="sessionTime" class="form-label">Waktu</label>
+                        <input type="time" id="sessionTime" class="form-input" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Tambah Sesi</button>
+            </form>
+            <div class="success-message" id="sessionSuccess">
+                ✅ Sesi belajar berhasil ditambahkan!
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <a href="index.html" class="footer-logo">
+                        <span class="logo-icon">📚</span>
+                        <span class="logo-text">StudySync</span>
+                    </a>
+                    <p class="footer-description">Memberdayakan mahasiswa untuk meraih prestasi akademik melalui
+                        pembelajaran kolaboratif.</p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Produk</h4>
+                    <ul class="footer-links">
+                        <li><a href="features.html">Fitur</a></li>
+                        <li><a href="demo.html">Demo</a></li>
+                        <li><a href="#">Harga</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Perusahaan</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Tentang Kami</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Karir</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Bantuan</h4>
+                    <ul class="footer-links">
+                        <li><a href="support.html">Pusat Bantuan</a></li>
+                        <li><a href="support.html">Kontak</a></li>
+                        <li><a href="#">Privasi</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 StudySync. Hak Cipta Dilindungi.</p>
+                <p>Dibuat untuk Universitas Mercu Buana Yogyakarta</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // ==========================================
+        // FITUR 1: PENCOCOKAN CERDAS
+        // ==========================================
+        const studyPartners = [
+            { name: "Sarah Permata", initials: "SP", subjects: ["Kalkulus", "Fisika"], style: "visual", time: "siang", score: 0 },
+            { name: "Joko Dwi", initials: "JD", subjects: ["Pemrograman", "Kalkulus"], style: "kinesthetic", time: "malam", score: 0 },
+            { name: "Maya Kartika", initials: "MK", subjects: ["Kimia", "Biologi"], style: "reading", time: "pagi", score: 0 },
+            { name: "Rizki Ramadhan", initials: "RR", subjects: ["Statistika", "Pemrograman"], style: "auditory", time: "sore", score: 0 },
+            { name: "Dian Putri", initials: "DP", subjects: ["Fisika", "Kalkulus"], style: "visual", time: "siang", score: 0 },
+            { name: "Ahmad Fauzi", initials: "AF", subjects: ["Kalkulus", "Statistika"], style: "reading", time: "pagi", score: 0 },
+            { name: "Siti Nurhaliza", initials: "SN", subjects: ["Biologi", "Kimia"], style: "auditory", time: "sore", score: 0 },
+            { name: "Budi Santoso", initials: "BS", subjects: ["Pemrograman", "Fisika"], style: "kinesthetic", time: "malam", score: 0 },
+        ];
+
+        const subjectMap = {
+            'kalkulus': 'Kalkulus',
+            'fisika': 'Fisika',
+            'pemrograman': 'Pemrograman',
+            'statistika': 'Statistika',
+            'kimia': 'Kimia',
+            'biologi': 'Biologi'
+        };
+
+        document.getElementById('matchingForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const userName = document.getElementById('userName').value;
+            const userSubject = document.getElementById('userSubject').value;
+            const studyStyle = document.getElementById('studyStyle').value;
+            const studyTime = document.getElementById('studyTime').value;
+
+            // Calculate compatibility scores
+            const matches = studyPartners.map(partner => {
+                let score = 50; // Base score
+
+                // Subject match (+30)
+                if (partner.subjects.includes(subjectMap[userSubject])) {
+                    score += 30;
+                }
+
+                // Style match (+15)
+                if (partner.style === studyStyle) {
+                    score += 15;
+                }
+
+                // Time match (+10)
+                if (partner.time === studyTime) {
+                    score += 10;
+                }
+
+                // Add some randomness for variety (-5 to +5)
+                score += Math.floor(Math.random() * 10) - 5;
+
+                // Cap at 99
+                score = Math.min(score, 99);
+
+                return { ...partner, score };
+            });
+
+            // Sort by score and take top 4
+            matches.sort((a, b) => b.score - a.score);
+            const topMatches = matches.slice(0, 4);
+
+            // Display results
+            const matchList = document.getElementById('matchList');
+            matchList.innerHTML = topMatches.map(match => `
+                <div class="match-card">
+                    <div class="match-avatar">${match.initials}</div>
+                    <div class="match-info">
+                        <div class="match-name">${match.name}</div>
+                        <div class="match-subjects">${match.subjects.join(', ')}</div>
+                        <div class="match-tags">
+                            <span class="match-tag">🎯 ${match.style === studyStyle ? 'Gaya sama' : 'Gaya berbeda'}</span>
+                            <span class="match-tag">🕐 ${match.time === studyTime ? 'Waktu sama' : 'Waktu fleksibel'}</span>
+                        </div>
+                    </div>
+                    <div class="match-score">${match.score}%</div>
+                </div>
+            `).join('');
+
+            document.getElementById('matchResults').classList.add('show');
+        });
+
+        // ==========================================
+        // FITUR 2: CATATAN KOLABORATIF
+        // ==========================================
+        function formatText(command) {
+            document.execCommand(command, false, null);
+            showSaveStatus();
+        }
+
+        function insertHighlight() {
+            const selection = window.getSelection();
+            if (selection.toString()) {
+                const span = document.createElement('span');
+                span.style.background = 'rgba(236, 72, 153, 0.2)';
+                span.style.padding = '0.125rem 0.25rem';
+                span.style.borderRadius = '0.25rem';
+                span.innerHTML = '💡 ' + selection.toString();
+
+                const range = selection.getRangeAt(0);
+                range.deleteContents();
+                range.insertNode(span);
+            }
+            showSaveStatus();
+        }
+
+        function showSaveStatus() {
+            const status = document.getElementById('saveStatus');
+            status.textContent = 'Menyimpan...';
+            setTimeout(() => {
+                status.textContent = 'Tersimpan ✓';
+            }, 500);
+        }
+
+        // Auto-save simulation
+        document.getElementById('notesEditor').addEventListener('input', function () {
+            showSaveStatus();
+        });
+
+        // ==========================================
+        // FITUR 3: PENJADWALAN SESI
+        // ==========================================
+        let currentDate = new Date(2026, 0, 9); // Jan 9, 2026
+        const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+            'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+
+        const sessions = [
+            { date: '2026-01-13', time: '14:00', title: 'Belajar Kalkulus', members: 4 },
+            { date: '2026-01-15', time: '16:00', title: 'Review Fisika', members: 3 },
+            { date: '2026-01-17', time: '10:00', title: 'Persiapan Ujian', members: 5 },
+        ];
+
+        function renderCalendar() {
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+
+            document.getElementById('currentMonth').textContent = `${months[month]} ${year}`;
+
+            const firstDay = new Date(year, month, 1);
+            const lastDay = new Date(year, month + 1, 0);
+            const startOffset = firstDay.getDay();
+
+            const datesContainer = document.getElementById('calendarDates');
+            datesContainer.innerHTML = '';
+
+            // Previous month days
+            const prevMonthLastDay = new Date(year, month, 0).getDate();
+            for (let i = startOffset - 1; i >= 0; i--) {
+                const div = document.createElement('div');
+                div.className = 'calendar-date other-month';
+                div.textContent = prevMonthLastDay - i;
+                datesContainer.appendChild(div);
+            }
+
+            // Current month days
+            const today = new Date();
+            for (let i = 1; i <= lastDay.getDate(); i++) {
+                const div = document.createElement('div');
+                div.className = 'calendar-date';
+                div.textContent = i;
+
+                const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
+
+                if (i === today.getDate() && month === today.getMonth() && year === today.getFullYear()) {
+                    div.classList.add('today');
+                }
+
+                if (sessions.some(s => s.date === dateStr)) {
+                    div.classList.add('has-event');
+                }
+
+                datesContainer.appendChild(div);
+            }
+
+            // Next month days
+            const totalCells = datesContainer.children.length;
+            const remainingCells = 42 - totalCells;
+            for (let i = 1; i <= remainingCells; i++) {
+                const div = document.createElement('div');
+                div.className = 'calendar-date other-month';
+                div.textContent = i;
+                datesContainer.appendChild(div);
+            }
+        }
+
+        function changeMonth(delta) {
+            currentDate.setMonth(currentDate.getMonth() + delta);
+            renderCalendar();
+        }
+
+        function openSessionModal() {
+            document.getElementById('sessionModal').classList.add('show');
+        }
+
+        function closeSessionModal() {
+            document.getElementById('sessionModal').classList.remove('show');
+            document.getElementById('sessionSuccess').classList.remove('show');
+            document.getElementById('sessionForm').reset();
+        }
+
+        function addSession(e) {
+            e.preventDefault();
+
+            const title = document.getElementById('sessionTitle').value;
+            const date = document.getElementById('sessionDate').value;
+            const time = document.getElementById('sessionTime').value;
+
+            sessions.push({ date, time, title, members: 1 });
+
+            // Update session list
+            const sessionList = document.getElementById('upcomingSessions');
+            const dateObj = new Date(date);
+            const dayNames = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+
+            sessionList.innerHTML += `
+                <div class="session-item">
+                    <div class="session-time">${dayNames[dateObj.getDay()]}, ${dateObj.getDate()} ${months[dateObj.getMonth()]} • ${time}</div>
+                    <div class="session-title">${title}</div>
+                    <div class="session-members">👥 1 anggota</div>
+                </div>
+            `;
+
+            document.getElementById('sessionSuccess').classList.add('show');
+            renderCalendar();
+
+            setTimeout(closeSessionModal, 1500);
+        }
+
+        // ==========================================
+        // FITUR 4: PELACAKAN PROGRES
+        // ==========================================
+        function toggleGoal(element) {
+            element.classList.toggle('checked');
+            const text = element.nextElementSibling;
+            text.classList.toggle('completed');
+
+            // Update progress
+            updateGoalProgress();
+        }
+
+        function updateGoalProgress() {
+            const goals = document.querySelectorAll('.goal-checkbox');
+            const completed = document.querySelectorAll('.goal-checkbox.checked').length;
+            document.getElementById('goalsCompleted').textContent = `${completed}/${goals.length}`;
+
+            const percentage = (completed / goals.length) * 100;
+            document.getElementById('progressFill').style.width = `${percentage}%`;
+        }
+
+        // ==========================================
+        // FITUR 5: CHAT GRUP
+        // ==========================================
+        function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+
+            if (message) {
+                const messagesContainer = document.getElementById('chatMessages');
+                const div = document.createElement('div');
+                div.className = 'chat-message sent';
+                div.textContent = message;
+                messagesContainer.appendChild(div);
+
+                input.value = '';
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+                // Simulate reply
+                setTimeout(() => {
+                    const replies = [
+                        "Oke siap! 👍",
+                        "Noted, terima kasih infonya!",
+                        "Setuju!",
+                        "Wah bagus idenya! 🙌",
+                        "Aku juga mau ikutan ya"
+                    ];
+                    const names = ["Sarah Permata", "Joko Dwi", "Maya Kartika"];
+
+                    const replyDiv = document.createElement('div');
+                    replyDiv.className = 'chat-message received';
+                    replyDiv.innerHTML = `
+                        <div class="message-sender">${names[Math.floor(Math.random() * names.length)]}</div>
+                        ${replies[Math.floor(Math.random() * replies.length)]}
+                    `;
+                    messagesContainer.appendChild(replyDiv);
+                    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                }, 1000 + Math.random() * 1000);
+            }
+        }
+
+        function handleChatKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendChatMessage();
+            }
+        }
+
+        // ==========================================
+        // INITIALIZATION
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', function () {
+            renderCalendar();
+
+            // Set default date for session form
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            document.getElementById('sessionDate').valueAsDate = tomorrow;
+        });
+    </script>
+</body>
+
+</html>
